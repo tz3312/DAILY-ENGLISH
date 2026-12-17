@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>每日英文進步表</title>
-<meta name="description" content="每天的英文單字、短文和澳洲情境聽力，排到 2029 年 6 月。">
+<meta name="description" content="每天的英文單字和文章，難度跟著完成進度上升，排到 2029 年 6 月。">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="每日英文"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d100b);--ink:light-dark(#24130c,#fbeee6);--dim:light-dark(#6d5045,#cfae9f);--line:light-dark(#e4cfc4,#4a2d21);--soft:light-dark(#fbeee7,#2c1911);--earth:light-dark(#a53715,#8a2c10);--act:light-dark(#a53715,#ffb08f);--yel:#ffc800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}body{margin:0;padding-bottom:84px;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.1;font-weight:800}h2{font-size:24px;line-height:1.25;font-weight:800}h3{font-size:19px}
 .in{max-width:820px;margin:auto;padding:28px 16px}.dim{color:var(--dim);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}[hidden]{display:none!important}
 button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:none}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -17,11 +17,13 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;bo
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header id="top-progress">
-<style>header{background:var(--earth);color:#fff}header .yel{white-space:nowrap}.nums{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 16px}.nums b{display:block;font-size:30px;line-height:1.1;font-weight:800}.nums span{font-size:14px}
+<style>header{background:var(--earth);color:#fff}header .yel{white-space:nowrap}.nums{display:flex;flex-wrap:wrap;gap:10px 20px;margin:14px 0 16px}.nums b{display:block;font-size:30px;line-height:1.1;font-weight:800}.nums span{font-size:14px}
 .mo{display:grid;grid-template-columns:38px repeat(31,minmax(0,1fr)) 38px;gap:2px;width:100%;min-height:0;padding:1px 0;border-radius:3px;align-items:center;font-size:13px;line-height:1}.mo i{height:9px;background:#ffffff2e;border-radius:2px}.mo i.we{background:#ffffff4d}.mo i.p{background:#ffe38a}.mo i.f{background:var(--yel)}.mo i.p{background:linear-gradient(90deg,var(--yel) 50%,#ffffff2e 0)}.mo i.t{outline:2px solid #fff}.mo i.x{background:none}.mo span{text-align:left;white-space:nowrap}.mo em{font-style:normal;font-weight:800;text-align:right}@media(min-width:700px){.mo i{height:12px}}</style>
 <div class="in"><div class="row sp"><h1>每日英文進步表</h1><button class="yel" id="openw">今天的單字</button></div>
 <div class="nums" id="nums"></div><div id="grid"></div>
-<p style="font-size:14px;margin-top:10px">每格一天，黃色是完成，半黃是做了一半；右邊是當月聽力平均，目標 80%。點一列可看那個月。</p></div></header>
+<p style="font-size:14px;margin-top:10px">每格一天，黃色是完成，半黃是做了一半；右邊是當月閱讀理解平均，目標 80%。點一列可看那個月。</p></div></header>
+<section id="lvp"><style>#steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:14px 0 10px}#steps div{height:16px;border-radius:4px;background:var(--soft);overflow:hidden}#steps i{display:block;height:100%;background:var(--earth)}#slist{margin:6px 0 0;padding-left:1.5em}#slist li{padding:5px 0}#slist li.on{font-weight:700;color:var(--act)}</style>
+<div class="in"><h2 id="lt"></h2><div id="steps" aria-hidden="true"></div><p id="ln"></p><p class="dim" id="lg" style="margin-top:6px"></p><details style="margin-top:8px"><summary style="min-height:44px;padding:10px 0;font-weight:700;cursor:pointer">看 8 個級數</summary><ol id="slist"></ol></details></div></section>
 <main>
 <section id="day">
 <style>.wd{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.wd b{font-size:22px;line-height:1.3}.wd p{grid-column:1/-1}.kn{display:flex;gap:8px}.kn button{border:1.5px solid var(--line);padding:6px 12px;font-size:15px}.kn button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#24130c;font-weight:700}
@@ -29,36 +31,27 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;bo
 fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:700;padding:0}.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);padding:9px 14px;margin-top:8px;opacity:1!important}.op[aria-pressed=true]{border-color:var(--act);background:var(--soft);font-weight:700}.op.r{border-color:light-dark(#00603a,#7fd6ab);color:light-dark(#00603a,#7fd6ab);font-weight:700}.op.no{text-decoration:line-through}
 .deck{background:var(--earth);color:#fff;border-radius:14px;padding:18px;margin-top:14px}.deck .alt{border-color:#fff;color:#fff}.chip{border:1.5px solid #fff;padding:6px 11px}.chip[aria-pressed=true]{background:#fff;color:#24130c;font-weight:700}.ln{display:block;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line);border-radius:0}.ln.on{background:var(--yel);color:#24130c}.ln small{display:block;font-size:14px;opacity:.8}
 select{font:inherit;font-size:16px;color:inherit;min-height:44px;max-width:100%;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}.lab{display:block;font-weight:600;font-size:15px}.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.rate button{border:1.5px solid var(--line);font-weight:700;padding:8px 0}.sbr button{border-color:#fff}.rate button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#24130c}
-#card{float:right;width:clamp(128px,41%,230px);margin:18px 0 12px 14px;background:var(--yel);color:#24130c;border:7px solid var(--earth);border-radius:14px;padding:9px 13px;font-size:15px;line-height:1.35}#card b{display:block;font-size:25px;line-height:1.25;font-weight:800}#body .wd,#body .row,#body .deck,#body .msg,#body fieldset,#b-listen>p,#body .lab{clear:right}</style>
+#card{float:right;width:clamp(128px,41%,230px);margin:18px 0 12px 14px;background:var(--yel);color:#24130c;border:7px solid var(--earth);border-radius:14px;padding:9px 13px;font-size:15px;line-height:1.35}#card b{display:block;font-size:25px;line-height:1.25;font-weight:800}#body .wd,#body .row,#body .deck,#body .msg,#body fieldset,#body .lab{clear:right}</style>
 <div class="in"><div class="row sp"><button class="alt" id="prev" aria-label="前一天">← 前一天</button><button class="alt" id="now">回今天</button><button class="alt" id="next" aria-label="後一天">後一天 →</button></div>
-<div id="card"></div><h2 id="dt" style="margin-top:18px"></h2><p class="dim" id="ds"></p><div id="body"><div id="b-words"></div><div id="b-article"></div><div id="b-listen"></div></div></div></section>
+<div id="card"></div><h2 id="dt" style="margin-top:18px"></h2><p class="dim" id="ds"></p><div id="body"><div id="b-words"></div><div id="b-article"></div></div></div></section>
 <section id="table" style="background:var(--soft)">
 <style>.tr{display:grid;grid-template-columns:1.35fr 1fr 1.25fr .8fr;gap:8px;width:100%;text-align:left;padding:10px 4px;border-radius:0;border-bottom:1px solid var(--line);align-items:center}.tr.h{font-weight:700;font-size:14px}.tr.now{background:var(--yel);color:#24130c;border-radius:6px}.tr .ok{font-weight:800}</style>
-<div class="in"><div class="row sp"><h2 id="mt"></h2><div class="row"><button class="alt" id="mp">上個月</button><button class="alt" id="mn">下個月</button></div></div><p id="ms" style="margin:6px 0 0"></p><p id="msb" style="margin:0 0 12px"></p>
-<div class="tr h"><span>日期</span><span>單字</span><span>閱讀</span><span>聽力</span></div><div id="rows"></div></div></section>
+<div class="in"><div class="row sp"><h2 id="mt"></h2><div class="row"><button class="alt" id="mp">上個月</button><button class="alt" id="mn">下個月</button></div></div><p id="ms" style="margin:6px 0 12px"></p>
+<div class="tr h"><span>日期</span><span>單字</span><span>閱讀</span><span>理解</span></div><div id="rows"></div></div></section>
 </main>
-<footer class="in" id="set"><h2>學習內容</h2><p id="ready" style="margin:6px 0 10px"></p><button class="go" id="openi" style="margin-bottom:34px">加入新內容</button><h2 style="margin-bottom:14px">設定</h2><div class="row" style="margin-bottom:12px"><label for="eng">口音</label><select id="eng"><option value="au">澳洲腔</option><option value="us">美國腔</option><option value="mix">兩種混合（一人一種）</option></select><button class="alt" id="vt">試聽</button></div><div class="row" style="margin-bottom:12px"><label for="nw">每個平日幾個新單字</label><select id="nw"><option value="auto">自動</option><option>3</option><option>5</option><option>8</option><option>10</option></select><a href="#words" id="nwm" role="status" style="color:var(--act)"></a></div><div class="row"><label for="time">每天跳出單字的時間</label><input id="time" type="time" style="min-height:44px;font-size:16px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)"></div><p class="dim" style="margin-top:8px">選「自動」時：一週平日全做完、認得八成以上，下週會加量；只做一兩天就減量。聽力語速和新內容的難度也會跟著近期成績調整。</p><p class="dim" style="margin-top:8px">網頁開著時，到這個時間會自動跳出；如果當時沒開，之後第一次打開就會跳出。</p><h2 style="margin:34px 0 6px">備份</h2><p id="sync">進度只存在這台裝置的這個瀏覽器。建議每個月備份一次，換手機時用備份檔還原。</p><div class="row" style="margin-top:10px"><button class="go" id="bout">備份進度</button><button class="alt" id="bin">還原備份</button><input type="file" id="bfile" accept=".json,application/json" aria-label="備份檔" hidden></div><p class="msg" id="bmsg" role="status" hidden></p></footer>
+<footer class="in" id="set"><h2>學習內容</h2><p id="ready" style="margin:6px 0 10px"></p><button class="go" id="openi" style="margin-bottom:34px">加入新內容</button><h2 style="margin-bottom:14px">設定</h2><div class="row" style="margin-bottom:12px"><label for="nw">每個平日幾個新單字</label><select id="nw"><option value="auto">自動</option><option>3</option><option>5</option><option>8</option><option>10</option></select><a href="#words" id="nwm" role="status" style="color:var(--act)"></a></div><div class="row"><label for="time">每天跳出單字的時間</label><input id="time" type="time" style="min-height:44px;font-size:16px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)"></div><p class="dim" style="margin-top:8px">選「自動」時：一週平日全做完、認得八成以上，下週會加量；只做一兩天就減量。</p><p class="dim" style="margin-top:8px">網頁開著時，到這個時間會自動跳出；如果當時沒開，之後第一次打開就會跳出。</p><h2 style="margin:34px 0 6px">備份</h2><p id="sync">進度只存在這台裝置的這個瀏覽器。建議每個月備份一次，換手機時用備份檔還原。</p><div class="row" style="margin-top:10px"><button class="go" id="bout">備份進度</button><button class="alt" id="bin">還原備份</button><input type="file" id="bfile" accept=".json,application/json" aria-label="備份檔" hidden></div><p class="msg" id="bmsg" role="status" hidden></p></footer>
 <nav aria-label="主選單"><style>nav{position:fixed;z-index:8;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center}nav a{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--dim);font-weight:600;font-size:14px;line-height:1.2}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{color:var(--act);box-shadow:inset 0 4px var(--act)}</style>
 <a href="#progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 15l3 2 5-4"/></svg><span>進度表</span></a>
 <a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18L8 6l5 12M5 14h6M15 15a3 3 0 1 0 6 0a3 3 0 1 0-6 0M21 11v7"/></svg><span id="n-words">單字</span></a>
 <a href="#article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1c3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span id="n-article">閱讀</span></a>
-<a href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span id="n-listen">聽力</span></a></nav>
-<div id="bar" role="status" hidden><style>#bar{position:fixed;z-index:9;left:0;right:0;bottom:64px;background:#24130c;color:#fff;border-top:3px solid var(--yel);padding:10px max(12px,calc(50% - 400px));display:flex;gap:10px;align-items:center}#bar p{flex:1;font-size:15px;line-height:1.4}#bar button{flex:none;border:1.5px solid #fff;padding:6px 11px;font-size:15px}body{padding-bottom:140px}dialog #bar{bottom:0}dialog:has(#bar:not([hidden])){margin-bottom:84px;max-height:calc(100vh - 120px)}</style><p id="bt"></p><button id="bck" hidden>沒聲音？</button><button id="bsw">換口音</button><button id="bst">停止</button></div>
+</nav>
 <dialog id="pop" aria-labelledby="pt"><style>dialog{border:0;border-radius:16px;padding:22px 18px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#24130ccc}</style>
 <h2 id="pt"></h2><p class="dim" id="ps"></p><div id="pw"></div><div class="row" style="margin-top:18px"><button class="go" id="pread">讀今天的文章</button><button class="alt" id="pclose">關閉</button></div></dialog>
 <dialog id="imp" aria-labelledby="it"><style>#imp ol{margin:14px 0 0;padding-left:1.3em}#imp li{margin-bottom:16px}#imp .row{margin-top:6px}#imp textarea,#imp input{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px}#imp a.alt{display:inline-block;text-decoration:none;border-radius:8px}</style>
-<h2 id="it">加入新內容</h2><p class="dim">單字、文章和聽力由 Claude 出題，你複製貼上就好。</p>
+<h2 id="it">加入新內容</h2><p class="dim">單字和文章由 Claude 出題，難度會照你現在的級數。複製貼上就好。</p>
 <ol><li><label for="ifrom">從哪天開始</label><input type="date" id="ifrom" min="2026-12-15" max="2029-06-30"><label for="icount" style="display:block;margin-top:8px">一次幾天</label><select id="icount"><option value="3">3 天</option><option value="5">5 天</option><option value="7" selected>7 天</option></select><div class="row"><button class="go" id="icopy">複製出題文字</button></div></li>
 <li>到 Claude 開新對話，貼上並送出。<div class="row"><a class="alt" href="https://claude.ai/new" target="_blank" rel="noopener">打開 Claude</a></div></li>
 <li><label for="ipaste">把 Claude 的回覆整段貼回來</label><textarea id="ipaste" rows="4"></textarea><div class="row"><button class="go" id="iadd">加入</button></div></li></ol><p class="msg" id="imsg" role="status" hidden></p><button class="alt" id="iclose" style="margin-top:14px">關閉</button></dialog>
-<dialog id="snd" aria-labelledby="sht"><style>#snd .r{display:flex;gap:10px;margin-top:10px}#snd .r button:first-child{flex:1}#snd h3{margin-top:20px}</style>
-<h2 id="sht">聲音檢查</h2><h3>先測裝置有沒有聲音</h3><p class="dim">先關靜音、把音量調大。</p><div class="r"><button class="go" id="sbeep">播一聲「嗶」</button></div>
-<h3>再試三種英文朗讀</h3><p class="dim">有聽到英文的那一種，按「有聲音」，網站就會記住。</p>
-<div class="r"><button class="go" data-m="1">試方法 1</button><button class="alt" data-ok="1">有聲音</button></div><div class="r"><button class="go" data-m="2">試方法 2</button><button class="alt" data-ok="2">有聲音</button></div><div class="r"><button class="go" data-m="3">試方法 3</button><button class="alt" data-ok="3">有聲音</button></div>
-<p class="msg" id="smsg" role="status" hidden></p><button class="alt" id="sclose" style="margin-top:16px">關閉</button></dialog>
-<dialog id="rd" aria-label="Reading"><style>#rd{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;padding:18px 18px 60px}#rt{font-size:21px;line-height:1.6;max-width:34em;margin:20px auto 0}#rt p{margin:0 0 14px}#rt.blur{filter:blur(8px);user-select:none;-webkit-user-select:none}#rd .top{max-width:714px;margin:auto}#rhow ol{margin:6px 0 12px;padding-left:1.3em}#rhow li{margin:6px 0}</style>
-<div class="top" aria-hidden="true"><div class="row sp"><button class="alt" id="rx">關閉</button><button class="alt" id="rb">看文字</button></div><p style="font-weight:700;margin-top:14px">用兩指從螢幕最上方往下滑，iPhone 就會開始唸。</p><details id="rhow"><summary style="min-height:44px;padding:9px 0;cursor:pointer;color:var(--act);font-weight:600">第一次要先設定（只要一次）</summary><ol><li>打開 iPhone「設定」→「輔助使用」→「閱讀與朗讀」（Read &amp; Speak，舊版叫「朗讀內容」）。</li><li>點「朗讀螢幕」，打開開關。</li><li>在聲音的選項裡選「英文」，再選澳洲的聲音並下載。</li><li>回到這裡，兩指從最上方往下滑。</li></ol><button class="go" id="rok">設定好了</button></details></div>
-<div id="rt" lang="en-AU"></div></dialog>
 <script>
 // w: english|中文|example|例句中文   a: title|標題, then English|中文 per paragraph
 const C0={
@@ -191,193 +184,6 @@ It is the last night of the year. Many people wait near the water in Sydney. The
 Kai is at home in Taiwan. He watches them on TV. He writes a plan in his book: save money, learn five words a day, and read every night.|Kai 在台灣的家裡，從電視上看。他在本子上寫下計畫：存錢、每天學五個字、每晚閱讀。
 His goal is clear. One day, he will see the fireworks in Sydney. At midnight, he closes his book and smiles.|他的目標很清楚：有一天，他要在雪梨看煙火。午夜，他闔上本子，笑了。`}};
 
-// lines: speaker|English|中文  notes: english|中文  q: question|correct|wrong|wrong
-const SCENES=[
-{id:"a1-cafe",lv:"A1",t:"點一杯咖啡",l:`A|Hi there. What can I get you?|你好，要點什麼？
-B|A flat white, please.|一杯 flat white，謝謝。
-A|Small or large?|小杯還是大杯？
-B|Small, please.|小杯，謝謝。
-A|Have here or take away?|內用還是外帶？
-B|Take away, please.|外帶，謝謝。
-A|That's five fifty. What's your name?|五塊五。怎麼稱呼？
-B|It's Amy.|我叫 Amy。`,n:`take away|外帶。澳洲不說 to go
-five fifty|5.50 元，中間的 dollars 常省略
-flat white|澳洲最常見的奶咖啡，奶泡很薄`,q:`客人點了什麼？|Flat white|拿鐵|黑咖啡
-大小是？|小杯|中杯|大杯
-內用或外帶？|外帶|內用|外送
-多少錢？|5.50 元|5.15 元|15.50 元
-店員最後問什麼？|名字|電話|要不要袋子`},
-{id:"a1-hostel",lv:"A1",t:"青年旅館入住",l:`A|Hello. Are you checking in?|你好，要入住嗎？
-B|Yes. My name is Kevin Lin.|對，我叫 Kevin Lin。
-A|Great. You're here for three nights.|好的，你住三晚。
-B|Yes, that's right.|對，沒錯。
-A|You're in room twelve, on the second floor.|你在三樓的 12 號房。
-B|Is there a kitchen?|有廚房嗎？
-A|Yes, it's next to the laundry. It closes at ten.|有，在洗衣間旁邊，十點關。
-B|Thank you very much.|非常謝謝。
-A|No worries.|不客氣。`,n:`No worries|不客氣、沒問題，澳洲天天聽得到
-second floor|就是台灣說的三樓；澳洲的 first floor 是我們的二樓
-laundry|洗衣間`,q:`他要住幾晚？|三晚|兩晚|十晚
-幾號房？|12|20|2
-廚房在哪裡旁邊？|洗衣間|浴室|櫃檯
-廚房幾點關？|十點|八點|十二點
-No worries 在這裡的意思？|不客氣|別擔心你的房間|沒有了`},
-{id:"a1-bus",lv:"A1",t:"問公車",l:`A|Excuse me. Does this bus go to the city?|不好意思，這班公車到市區嗎？
-B|No, mate. You want the three seventy.|沒有喔，你要搭 370。
-A|Sorry, can you say that again?|抱歉，可以再說一次嗎？
-B|Three seven zero. It stops across the road.|三七零，站牌在馬路對面。
-A|When is the next bus?|下一班什麼時候？
-B|In about ten minutes.|大概十分鐘後。
-A|Can I pay by card?|可以刷卡嗎？
-B|Yeah, just tap on.|可以，上車感應就好。`,n:`mate|朋友、老兄，對陌生人也會用
-tap on|上車感應；下車是 tap off
-Sorry, can you say that again?|聽不懂時的救命句，先背起來`,q:`這班車到市區嗎？|不到|會到|只有週末會到
-要搭幾號？|370|317|270
-在哪裡搭？|馬路對面|這個站|火車站
-下一班多久後到？|約 10 分鐘|約 2 分鐘|約 30 分鐘
-怎麼付錢？|刷卡感應|只收現金|先上網買票`},
-{id:"a2-shop",lv:"A2",t:"超市結帳",l:`A|Hi, how are you going?|嗨，你好嗎？
-B|Good, thanks. How are you?|很好，謝謝，你呢？
-A|Not bad. Do you need a bag?|還不錯。需要袋子嗎？
-B|No thanks, I've got one.|不用，我有帶。
-A|Do you have a rewards card?|有會員卡嗎？
-B|No, I don't. Are these eggs on special?|沒有。這盒蛋有特價嗎？
-A|Yeah, they're two dollars off this week.|有，這週便宜兩塊。
-B|Great. Can I get fifty dollars cash out, too?|太好了。我可以順便領 50 元現金嗎？
-A|Sure. Just put your card in and choose savings.|可以，把卡插進去，選 savings。`,n:`How are you going?|等於 How are you?，不是問你怎麼去
-on special|特價中
-cash out|用簽帳卡結帳時順便領現金`,q:`店員說 How are you going? 是在問？|你好嗎|你怎麼來的|你要去哪
-客人需要袋子嗎？|不用，自己有|要一個|要兩個
-什麼東西特價？|蛋|牛奶|麵包
-這週便宜多少？|2 元|5 元|50 元
-客人還想做什麼？|領 50 元現金|辦會員卡|退貨`},
-{id:"a2-farm",lv:"A2",t:"農場第一天",l:`A|Morning. Is this your first day?|早安，今天第一天嗎？
-B|Yes. Where do I start?|對，我從哪裡開始？
-A|Grab some gloves and a bucket from the shed.|去工具棚拿手套和桶子。
-B|Okay. Which strawberries do I pick?|好。要採哪些草莓？
-A|Only the red ones. Leave the green ones.|只採紅的，綠的留著。
-B|What time is the break?|幾點休息？
-A|Smoko's at ten, and lunch is at half past twelve.|十點小休，十二點半午餐。
-B|Sorry, what's smoko?|抱歉，smoko 是什麼？
-A|It's a short break. And drink plenty of water. It's going to be hot.|就是短暫休息。記得多喝水，今天會很熱。`,n:`smoko|上午的短休息，工地和農場常用
-grab|拿，比 take 更口語
-shed|工具棚、包裝棚`,q:`先去棚子拿什麼？|手套和桶子|帽子和水|剪刀和箱子
-要採哪一種？|紅的|綠的|全部
-小休幾點？|十點|十二點|十二點半
-午餐幾點？|十二點半|十二點|一點半
-主管提醒什麼？|多喝水|擦防曬|早點下班`},
-{id:"a2-room",lv:"A2",t:"打電話問租屋",l:`A|Hello, I'm calling about the room in Richmond. Is it still available?|你好，我想問 Richmond 的房間，還在嗎？
-B|Yeah, it is. It's two hundred and eighty a week, bills included.|還在，一週 280，包水電。
-A|How much is the bond?|押金多少？
-B|Two weeks' rent.|兩週房租。
-A|Is the room furnished?|房間有家具嗎？
-B|There's a bed and a desk, but no wardrobe.|有床和書桌，沒有衣櫃。
-A|Can I have a look on Saturday?|我週六可以去看嗎？
-B|Saturday arvo is fine. Say, three o'clock?|週六下午可以，三點如何？
-A|Perfect. See you then.|太好了，到時見。`,n:`arvo|afternoon 下午
-bond|押金，澳洲不說 deposit 居多
-bills included|水電網路包含在內`,q:`房租怎麼算？|每週 280|每月 280|每週 218
-水電費呢？|包含在內|另外付|大家平分
-押金多少？|兩週房租|四週房租|280 元
-房間沒有什麼？|衣櫃|床|書桌
-約什麼時候看房？|週六下午三點|週六早上十點|週日下午三點`},
-{id:"b1-interview",lv:"B1",t:"咖啡廳試工",l:`A|Thanks for coming in. Have you worked in a cafe before?|謝謝你來。你在咖啡廳做過嗎？
-B|Yes, I worked in one in Taiwan for about a year.|有，我在台灣做過大約一年。
-A|Beautiful. Can you make coffee, or were you mostly on the floor?|很好。你會做咖啡嗎？還是主要做外場？
-B|Mostly on the floor, but I'm keen to learn.|主要外場，不過我很想學。
-A|No dramas, we can train you up. What's your availability like?|沒問題，我們可以教你。你哪些時間可以上班？
-B|I'm free every day except Thursday.|除了週四每天都可以。
-A|Weekends are flat out here, so you'd need to be all right with that.|週末這裡忙翻天，你要能接受。
-B|That's fine with me. Is the trial shift paid?|我可以。試工有薪水嗎？
-A|Yeah, of course. Can you come in on Friday at seven? Wear black pants and closed shoes.|當然有。週五七點可以來嗎？穿黑褲子和包鞋。`,n:`flat out|忙翻了
-No dramas|沒問題，同 No worries
-on the floor|做外場，不是在地板上
-keen|很想、有興趣`,q:`他以前主要做什麼？|外場|咖啡師|廚房
-他哪天不能上班？|週四|週五|週末
-週末的情況是？|非常忙|很冷清|沒有營業
-試工有薪水嗎？|有|沒有|做滿一週才有
-週五要穿什麼？|黑褲子和包鞋|白襯衫和黑鞋|店裡的制服`},
-{id:"b1-sick",lv:"B1",t:"打電話請病假",l:`A|Hey Dave, it's Mei. I'm really sorry, but I'm not feeling well today.|嗨 Dave，我是 Mei。很抱歉，我今天不舒服。
-B|Oh no, what's up?|怎麼了？
-A|I've been throwing up since last night, so I don't think I can make it in.|我從昨晚一直吐，今天應該沒辦法去。
-B|Yeah, nah, stay home. We don't want it going through the kitchen.|不用來，待在家吧。我們不希望整個廚房都被傳染。
-A|Thanks. Do you need a medical certificate?|謝謝。需要診斷證明嗎？
-B|If you're off for more than a day, yeah. You can get one from the chemist.|如果超過一天就要，藥局就能開。
-A|Okay. I was meant to open tomorrow as well.|好。我明天本來也是開店班。
-B|Don't stress. I'll ask Josh to cover you. Just text me tonight and let me know how you're going.|別擔心，我請 Josh 代班。今晚傳訊息告訴我狀況就好。`,n:`yeah, nah|意思是「不」，重點看後面那個字
-chemist|藥局
-cover you|幫你代班
-make it in|到得了、能去上班`,q:`Mei 怎麼了？|從昨晚開始吐|頭痛發燒|手受傷
-Yeah, nah 的意思是？|不用來|好，來吧|我不確定
-什麼情況要證明？|請假超過一天|只要請假就要|都不用
-證明可以在哪裡拿？|藥局|只有醫院|網路
-Mei 今晚要做什麼？|傳訊息說狀況|打給 Josh|去開店`},
-{id:"b1-pay",lv:"B1",t:"薪資單不對",l:`A|Hi Karen, have you got a sec? I think there's something wrong with my payslip.|嗨 Karen，有空嗎？我的薪資單好像有問題。
-B|Sure, let's have a look. What's the problem?|好，來看看，什麼問題？
-A|It says thirty-two hours, but I did thirty-eight last week.|上面寫 32 小時，但我上週做了 38。
-B|Hmm. Did you fill in your timesheet for Sunday?|嗯，週日的工時表你填了嗎？
-A|I thought I did, but maybe I forgot to submit it.|我以為有，可能忘了送出。
-B|Ah, that'd be it. Six hours on Sunday. Flick me an email with the times.|那就是了，週日六小時。把時間寄 email 給我。
-A|Will I get it this week?|這週拿得到嗎？
-B|It's too late for this pay run, so it'll be in next Thursday's.|這次發薪來不及了，會算在下週四那次。
-A|No worries. Does that include the Sunday rate?|沒關係。有算週日的加成嗎？
-B|Yep, you'll get the higher rate for those hours.|有，那幾小時會用較高的時薪算。`,n:`have you got a sec|有空嗎，sec＝second
-flick me an email|寄封信給我
-pay run|一次發薪作業
-that'd be it|那就是原因了`,q:`薪資單少了幾小時？|6 小時|8 小時|2 小時
-問題出在哪一天？|週日|週四|週六
-原因是什麼？|工時表沒送出|老闆算錯時薪|她請了假
-她要怎麼處理？|寄 email 給 Karen|重填合約|打給銀行
-什麼時候補發？|下週四|這週|下個月`},
-{id:"b2-safety",lv:"B2",t:"工廠安全說明",l:`A|Righto, listen up, everyone. Before we kick off, a couple of things about safety.|好，大家聽好。開工前先講幾件安全的事。
-A|Hi-vis and steel caps on at all times. If I see you without them, you're off the floor.|反光衣和鋼頭鞋全程要穿。被我看到沒穿，就離開現場。
-B|What about ear protection?|那耳塞呢？
-A|You only need that past the yellow line, near the packing machines.|過了黃線、靠近包裝機才需要。
-A|Now, if a machine jams, don't stick your hand in there. Hit the red button and give me a yell.|如果機器卡住，手不要伸進去。按紅色按鈕，然後叫我。
-B|Who do we talk to if you're not around?|你不在的時候找誰？
-A|Find Priya, she's the first aider. And if it's a proper emergency, call triple zero.|找 Priya，她是急救員。真的緊急就打 000。
-A|Last thing. If something doesn't look right, speak up. Nobody's going to have a go at you for asking.|最後一件事，覺得不對勁就說。沒有人會因為你問問題罵你。`,n:`triple zero|000，澳洲的緊急電話
-hi-vis / steel caps|反光衣／鋼頭鞋
-give me a yell|叫我一聲
-have a go at you|責罵你；但 have a go 是「試試看」`,q:`沒穿反光衣會怎樣？|要離開現場|罰款|只是口頭提醒
-哪裡要戴耳塞？|過黃線、靠近包裝機|整個工廠|只有辦公室
-機器卡住先做什麼？|按紅色按鈕|伸手拉出來|拔插頭
-Priya 是誰？|急救員|老闆|維修人員
-緊急電話是？|000|911|119`},
-{id:"b2-pub",lv:"B2",t:"同事約你去酒吧",l:`A|Hey, a few of us are heading to the pub after knock-off. You keen?|嘿，我們幾個下班後要去酒吧，你想來嗎？
-B|Yeah, maybe. Who's going?|可能喔，有誰去？
-A|Just me, Tash and Robbo. Tash reckons the parmas are half price on Wednesdays.|就我、Tash 和 Robbo。Tash 說週三炸雞排半價。
-B|Oh, nice. I'm a bit broke until payday, though.|不錯耶，可是發薪前我有點窮。
-A|She'll be right. I'll shout you a beer, and you can get the next one.|沒事啦，我請你一杯，下次換你。
-B|Cheers. How are we getting there? I don't want to drive if I'm drinking.|謝啦。怎麼去？要喝酒我就不想開車。
-A|Good call. Robbo's the designated driver. He's off the booze this month.|明智。Robbo 負責開車，他這個月戒酒。
-B|Sweet. I'll just duck home and get changed first.|太好了，我先回家換個衣服。
-A|Too easy. We'll swing by yours around six.|沒問題，我們六點左右去你家接你。`,n:`knock-off|下班
-shout|請客：I'll shout you a beer
-reckon|覺得、認為
-She'll be right|沒事的、會沒問題的，跟「她」無關
-duck home|很快回家一趟`,q:`今天星期幾？|週三|週五|週一
-B 猶豫的原因？|發薪前沒什麼錢|不喜歡酒吧|明天要早起
-I'll shout you a beer 是？|我請你喝啤酒|我大聲叫你喝|幫我買啤酒
-誰開車？|Robbo|Tash|B
-六點會發生什麼事？|他們來接 B|在酒吧集合|B 才下班`},
-{id:"b2-car",lv:"B2",t:"買二手車",l:`A|So it's done about two hundred and ten thousand k's, but she's been looked after.|它跑了大概 21 萬公里，不過保養得很好。
-B|Has it had any major work done?|有大修過嗎？
-A|I had the timing belt replaced last year, and the tyres are pretty much new.|去年換了正時皮帶，輪胎幾乎是新的。
-B|And how long is the rego?|牌照還有多久？
-A|It runs out in March, so you've got about four months left.|三月到期，還有大約四個月。
-B|I noticed a bit of rust near the back door. Would you be willing to come down a little?|我看到後門附近有點鏽，價格可以低一點嗎？
-A|I'm asking four and a half, but I could do four two if you pay today.|我開價 4,500，今天付的話可以算 4,200。
-B|I'd like to get it inspected before I commit to anything.|決定之前，我想先送檢查。
-A|Fair enough. There's a mechanic round the corner, but I've got another bloke coming at five.|合理。轉角就有修車廠，不過五點還有另一個人要來看。`,n:`rego|車輛牌照登記，唸 REH-joh
-k's|公里，kilometres
-four and a half / four two|4,500／4,200，千位常省略
-bloke|男人、那傢伙`,q:`車子跑了多少？|約 21 萬公里|約 2 萬公里|約 12 萬公里
-牌照何時到期？|三月|五月|十一月
-B 發現什麼問題？|後門附近生鏽|輪胎很舊|皮帶沒換
-今天付款多少錢？|4,200|4,500|2,400
-B 決定怎麼做？|先送檢查|馬上付錢|不買了`}
-];
 // 文章小測驗：問題|正確|錯|錯
 const Q0={
 "2026-12-15":`Mei 幾點到機場？|早上六點|晚上六點|早上八點
@@ -505,8 +311,7 @@ const START="2026-12-15",END="2029-06-30",ds=d=>d.getFullYear()+"-"+String(d.get
 const real=()=>ds(new Date()),today=()=>{const t=real();return t<START?START:t>END?END:t},diff=(a,b)=>Math.round((D(b)-D(a))/864e5),WK="日一二三四五六",we=s=>D(s).getDay()%6===0;
 const TOTAL=diff(START,END)+1,sp=s=>s.trim().split("\n").map(x=>x.split("|"));
 const BUILT={};for(const k in C0){const c=C0[k],a=sp(c.a);BUILT[k]={w:c.w?sp(c.w):[],t:a[0],p:a.slice(1),q:sp(Q0[k])}}
-const SC=SCENES.map(s=>({id:s.id,lv:s.lv,t:s.t,l:sp(s.l),n:sp(s.n),q:sp(s.q)})),TOP={life:"生活故事",work:"職場",culture:"澳洲文化"};
-const topicOf=d=>["culture","life","work","culture","life","work","culture"][D(d).getDay()];
+const TOPIC=d=>["culture","life","work","culture","life","work","culture"][D(d).getDay()];
 
 /* store: everything stays in this browser */
 let I={};try{I=JSON.parse(localStorage.getItem("daily-en")||"{}")||{}}catch{}
@@ -523,121 +328,91 @@ const monday=d=>plus(d,-((D(d).getDay()+6)%7));
 const steps=()=>{const c=val("cfg")||{};return c.ns||(c.n?{[START]:c.n}:{})};
 const nOf=d=>{const s=steps(),k=Object.keys(s).filter(x=>x<=d).sort().pop();return k?+s[k]:10};
 const BD=Object.keys(BUILT).filter(d=>!we(d)).sort(),MW=sp(MORE);
-function wordsOf(d){if(!we(d)){const c=text(d),w=c.w||[],n=nOf(d),i=BD.indexOf(c.from||d);return (i>=0?[...w,...MW.slice(i*5,i*5+5)]:w).slice(0,n)}const m=monday(d),o=[];for(let i=0;i<5;i++)o.push(...wordsOf(plus(m,i)));return o.filter((w,i)=>o.findIndex(x=>x[0]===w[0])===i)}
-function st(d){const l=log(d),n=wordsOf(d),k=n.filter(w=>l.w?.[w[0]]!=null).length,kn=n.filter(w=>l.w?.[w[0]]===1).length,wd=n.length>0&&k===n.length,r=l.u!=null,h=l.lp!=null;return {n:n.length,kn,k,wd,r,h,f:r&&h&&(wd||(we(d)&&!n.length)),p:r||h||k>0}}
-const scene=d=>{const s=log(d).s;if(s)return SC.find(x=>x.id===s);return val("h:"+d)||SC[diff(START,d)%(d<"2027-03-01"?6:d<"2027-09-01"?9:12)]};
-const planned=d=>d<"2027-05-01"?"A2":d<"2028-04-01"?"B1":"B2";
-/* recent first-try scores before today */
-const recent=(k,n)=>Object.keys(I).filter(x=>x.startsWith("d:")&&x.slice(2)<real()&&I[x].v?.[k]!=null).sort().slice(-n).map(x=>+I[x].v[k]),mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
-/* with ten scored days of both reading and listening, new content moves one level when results are clearly high or low */
-const lvl=d=>{const p=planned(d),L=["A2","B1","B2"];if(!val("cfg")?.auto||d<real())return p;const u=recent("u",10),l=recent("lp",10);if(u.length<10||l.length<10)return p;const m=Math.min(mean(u),mean(l)),i=L.indexOf(p);return L[Math.max(0,Math.min(2,i+(m>=85?1:Math.max(mean(u),mean(l))<50?-1:0)))]};
+function wordsOf(d){if(!we(d)){const c=text(d),w=c.w||[],n=nOf(d),i=BD.indexOf(c.from||d);return (i>=0?[...w,...MW.slice(i*5,i*5+5)]:w).slice(0,n)}const m=monday(d),o=[];for(let i=0;i<5;i++)o.push(...wordsOf(plus(m,i)));const un=w=>{for(let i=0;i<5;i++)if(log(plus(m,i)).w?.[w[0]]===0)return 0;return 1};return o.filter((w,i)=>o.findIndex(x=>x[0]===w[0])===i).sort((a,b)=>un(a)-un(b))}
+function st(d){const l=log(d),n=wordsOf(d),k=n.filter(w=>l.w?.[w[0]]!=null).length,kn=n.filter(w=>l.w?.[w[0]]===1).length,wd=n.length>0&&k===n.length,r=l.u!=null;return {n:n.length,kn,k,wd,r,f:r&&(wd||we(d)),p:r||k>0}}
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+/* Difficulty follows finished days, not the calendar. A level takes 80 finished days and an average of 80% on the last 10 quizzes.
+   Review days (no new content) do not count. name, short words, long words, word band, kind of text */
+const STEP=80,G=[
+["A1 入門","50-70","150-180","the 1000 most common English words","very short sentences, present simple, stories of daily life","生活小故事，短句"],
+["A1–A2","70-90","180-220","the 1500 most common words","short sentences, past simple and going to, stories of daily life and work","過去和未來的生活、工作故事"],
+["A2 初級","90-120","220-280","the 2000 most common words","simple emails, notices and stories, linked with because, when, so","簡單 email、公告、日常文章"],
+["A2–B1","110-140","280-340","the 2500 most common words","work messages, rosters, house rules, travel blogs","工作訊息、班表說明、租屋規則"],
+["B1 中級","140-170","340-400","the 3500 most common words","job ads, rental listings, workplace instructions, personal blogs","徵才廣告、租屋資訊、工作說明"],
+["B1–B2","170-200","400-480","the 4500 most common words","explanatory articles, safety guides, reviews, longer emails","說明文、安全指引、評論"],
+["B2 中高級","200-240","480-560","the 6000 most common words","feature articles, opinion pieces, plain-language tenancy and workplace information","專題報導、意見文章、租約與職場資訊"],
+["B2+ 澳洲真實英文","220-270","560-650","everyday adult vocabulary with common Australian idioms and abbreviations","texts written for Australian adults with no simplification: news-style features, community notices, workplace policies, forum posts","寫給澳洲成年人看的新聞、公告、規定"]];
+function stage(){let g=0,n=0;const q=[];for(const k of Object.keys(I).filter(k=>k.startsWith("d:")).sort()){const d=k.slice(2);if(!inR(d)||!own(d)||!st(d).f)continue;n++;q.push(+log(d).u);if(n>=STEP&&g<7&&mean(q.slice(-10))>=80){g++;n=0}}return {g,n,avg:q.length?Math.round(mean(q.slice(-10))):null,c:Math.min(10,q.length)}}
 let cur=today(),mon=cur.slice(0,7),zh=false;
-let view="progress";const VW=["progress","words","article","listen"];
+let view="progress";const VW=["progress","words","article"];
 const months=[];for(let y=2026,m=12;y<2029||m<=6;){months.push(y+"-"+String(m).padStart(2,"0"));if(++m>12){m=1;y++}}
 const daysIn=m=>{const [y,n]=m.split("-").map(Number);return Array.from({length:new Date(y,n,0).getDate()},(_,i)=>m+"-"+String(i+1).padStart(2,"0"))};
 const inR=d=>d>=START&&d<=END,avg=(ds,k="u")=>{const a=ds.map(d=>log(d)[k]).filter(x=>x!=null);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null};
 
 function rTop(){const g=firstGap();$("ready").textContent=own(g)?"全部日期都有內容了。":g===today()?"新內容已經用完，現在是複習。":`新內容準備到 ${+plus(g,-1).slice(5,7)}/${+plus(g,-1).slice(8)}，之後會先用舊內容複習。`;const t=today();let full=0;const known=new Set();for(const k in I)if(k.startsWith("d:")){const d=k.slice(2);if(inR(d)&&st(d).f)full++;for(const w in I[k].v.w||{})if(I[k].v.w[w]===1)known.add(w)}
- $("nums").innerHTML=[[diff(START,t)+1+"/"+TOTAL,"第幾天"],[full,"完成天數"],[known.size,"認得的單字"],[(avg(Object.keys(I).filter(k=>k.startsWith("d:")).map(k=>k.slice(2)).filter(inR).sort().slice(-14),"lp")??"—")+(avg(Object.keys(I).filter(k=>k.startsWith("d:")).map(k=>k.slice(2)).filter(inR).sort().slice(-14),"lp")!=null?"%":""),"近期聽力，目標 80%"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
- $("grid").innerHTML=months.map(m=>{const ds=daysIn(m),a=avg(ds,"lp");let h="";for(let i=0;i<31;i++){const d=ds[i];if(!d||!inR(d)){h+='<i class="x"></i>';continue}const s=I["d:"+d]?st(d):{};h+=`<i class="${s.f?"f":s.p?"p":we(d)?"we":""}${d===t?" t":""}"></i>`}return `<button class="mo" data-m="${m}" aria-label="${m} 進度"><span>${m.slice(2).replace("-","/")}</span>${h}<em>${a!=null?a+"%":""}</em></button>`}).join("")}
-function wordHtml(d){const l=log(d),W=wordsOf(d);return W.map((w,i)=>{const s=l.w?.[w[0]];return `<div class="wd"><div><b>${esc(w[0])}</b>　${esc(w[1])}</div><div class="kn"><button data-say="${esc(w[0])}" aria-label="聽 ${esc(w[0])}">聽</button><button data-w="${i}" data-v="1" aria-pressed="${s===1}">知道</button><button data-w="${i}" data-v="0" aria-pressed="${s===0}">不熟</button></div><p>${esc(w[2])}<span class="dim">　${esc(w[3])}</span></p></div>`}).join("")}
+ const G1=stage(),s1=G[G1.g],left=Math.max(0,STEP-G1.n),rem=Math.max(0,STEP*(7-G1.g)-G1.n),wks=Math.max(1,diff(t,END)/7),pw=Math.ceil(rem/wks*10)/10;
+ $("lt").textContent=`難度第 ${G1.g+1} 級：${s1[0]}`;$("steps").innerHTML=G.map((_,i)=>`<div><i style="width:${i<G1.g?100:i===G1.g?Math.min(100,G1.n/STEP*100):0}%"></i></div>`).join("");
+ $("ln").textContent=G1.g===7?"你已經在最高級，讀的是寫給澳洲成年人的英文。":left?`再完成 ${left} 天，而且最近 10 篇平均 80%，就升到第 ${G1.g+2} 級。`:`天數夠了。最近 10 篇平均到 80% 就升級，現在是 ${G1.avg}%。`;
+ $("lg").textContent=G1.g===7?`最近 ${G1.c} 篇平均 ${G1.avg??0}%，目標 80%。`:pw>7?"照現在的日期，6 月底前到不了第 8 級，先穩定每天完成。":`要在 2029 年 6 月前到第 8 級，平均每週完成 ${pw} 天就可以。`;
+ $("slist").innerHTML=G.map((x,i)=>`<li class="${i===G1.g?"on":""}">${x[0]}：${x[5]}。短篇 ${x[1].replace("-","–")} 字，長篇 ${x[2].replace("-","–")} 字</li>`).join("");
+ $("nums").innerHTML=[[diff(START,t)+1+"/"+TOTAL,"第幾天"],[full,"完成天數"],[known.size,"認得的單字"],[G1.avg!=null?G1.avg+"%":"—","閱讀理解"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+ $("grid").innerHTML=months.map(m=>{const ds=daysIn(m),a=avg(ds);let h="";for(let i=0;i<31;i++){const d=ds[i];if(!d||!inR(d)){h+='<i class="x"></i>';continue}const s=I["d:"+d]?st(d):{};h+=`<i class="${s.f?"f":s.p?"p":we(d)?"we":""}${d===t?" t":""}"></i>`}return `<button class="mo" data-m="${m}" aria-label="${m} 進度"><span>${m.slice(2).replace("-","/")}</span>${h}<em>${a!=null?a+"%":""}</em></button>`}).join("")}
+function wordHtml(d){const l=log(d),W=wordsOf(d);return W.map((w,i)=>{const s=l.w?.[w[0]];return `<div class="wd"><div><b>${esc(w[0])}</b>　${esc(w[1])}</div><div class="kn"><button data-w="${i}" data-v="1" aria-pressed="${s===1}">知道</button><button data-w="${i}" data-v="0" aria-pressed="${s===0}">不熟</button></div><p>${esc(w[2])}<span class="dim">　${esc(w[3])}</span></p></div>`}).join("")}
 const mark=(s,W)=>{let h=esc(s);const ws=W.map(w=>w[0]).filter(w=>/^[a-z' -]+$/i.test(w)).sort((a,b)=>b.length-a.length);return ws.length?h.replace(new RegExp("\\b("+ws.join("|").replace(/'/g,"&#39;")+")(s|es|ed|ing)?\\b","gi"),"<mark>$&</mark>"):h};
 const label=d=>(+d.slice(5,7))+" 月 "+(+d.slice(8))+" 日（"+WK[D(d).getDay()]+"）";
-/* one real Australian programme a week; kept under the week's Monday */
-const SB=d=>d<"2027-05-01"?["English on Repeat","https://www.sbs.com.au/language/english/en/podcast/english-on-repeat-by-sbs-learn-english","初級短句反覆唸，一集約 5 分鐘。先聽，再跟著唸。"]:d<"2028-04-01"?["SBS Learn English（標 Med 的單集）","https://www.sbs.com.au/learnenglish","中級單集，一集大約 10–15 分鐘。"]:["SBS Learn English（標 Med 或 Adv 的單集）","https://www.sbs.com.au/learnenglish","中高級單集，先不看逐字稿聽完一遍。"];
-const wk=d=>val("k:"+monday(d))||{},wkEnd=m=>{const e=plus(m,6);return e>END?END:e};
-function sbs(d){const m=monday(d),k=wk(d),s=SB(d),md=x=>+x.slice(5,7)+"/"+ +x.slice(8);return `<section class="deck" style="margin-top:34px"><h3>本週真人澳洲腔${k.done?"　已完成 ✓":""}</h3><p style="font-size:14px">${md(m<START?START:m)}–${md(wkEnd(m))}，一週聽一集就好</p><p style="margin-top:10px"><a href="${s[1]}" style="color:#fff;font-weight:800;font-size:18px">${s[0]}</a></p><p style="font-size:15px">${s[2]}</p><ol style="margin:10px 0;padding-left:1.3em;font-size:15px"><li>不看字，完整聽一遍</li><li>有逐字稿的話，看著再聽一遍</li><li>隔天不看字，再聽一遍</li></ol><label for="sbst" style="display:block;font-size:15px;font-weight:600">這週聽哪一集</label><input id="sbst" maxlength="80" value="${esc(k.t||"")}" placeholder="例如：At the train station" style="width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:0;border-radius:8px;background:#fff;color:#24130c"><p style="font-size:15px;font-weight:600;margin-top:12px">最後一遍大約聽懂多少</p><div class="rate sbr">${[20,40,60,80,100].map(x=>`<button data-su="${x}" aria-pressed="${k.u===x}">${x}%</button>`).join("")}</div><button class="${k.done?"alt":"yel"}" data-sd="1" style="margin-top:14px;width:100%">${k.done?"取消完成":"這週聽完了，打勾"}</button></section>`}
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
-let pv=false,A={},rate=0;const shuf=(a,seed)=>{let h=7;for(const c of seed)h=(h*31+c.charCodeAt())>>>0;a=a.slice();for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const qk=(d,k)=>k==="a"?"a"+d:"l"+d+(scene(d)?.id||"");
+let A={};const shuf=(a,seed)=>{let h=7;for(const c of seed)h=(h*31+c.charCodeAt())>>>0;a=a.slice();for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const qk=(d,k)=>k+d;
 const pct=(q,a)=>Math.round(q.filter((x,i)=>a[i]===x[1]).length/q.length*100);
-function quiz(q,k,d){const s=A[qk(d,k)]||(A[qk(d,k)]={a:{},done:false}),rec=log(d)[k==="a"?"u":"lp"];
- return q.map((x,i)=>`<fieldset><legend>${i+1}. ${esc(x[0])}</legend>${shuf(x.slice(1),d+k+i).map(o=>`<button class="op ${s.done?o===x[1]?"r":s.a[i]===o?"no":"":""}" data-k="${k}" data-i="${i}" data-o="${esc(o)}" aria-pressed="${s.a[i]===o}" ${s.done?"disabled":""}>${esc(o)}${s.done&&o===x[1]?"　✓":""}</button>`).join("")}</fieldset>`).join("")+(s.done?`<p class="msg"><b style="font-size:24px">${pct(q,s.a)}%</b>　${pct(q,s.a)>=80?"很好，這段你聽懂、看懂了。":"再看一次內容，明天會更熟。"}${rec!==pct(q,s.a)&&rec!=null?`<br>進步表保留第一次的 ${rec}%。`:""}</p><button class="alt" data-redo="${k}" style="margin-top:10px">重做</button>`:`<button class="go" data-chk="${k}" ${Object.keys(s.a).length<q.length?"disabled":""}>對答案</button>${rec!=null?`<span class="dim">　已記錄 ${rec}%</span>`:""}`)}
-const defRate=()=>{const R=[.7,.8,.9,1,1.15],i=cur<"2027-05-01"?1:cur<"2028-04-01"?2:3,l=recent("lp",5);return R[val("cfg")?.auto?i+(l.length>=5&&mean(l)>=80?1:l.length>=3&&mean(l)<50?-1:0):i]};
+function quiz(q,k,d){const s=A[qk(d,k)]||(A[qk(d,k)]={a:{},done:false}),rec=log(d).u;
+ return q.map((x,i)=>`<fieldset><legend>${i+1}. ${esc(x[0])}</legend>${shuf(x.slice(1),d+k+i).map(o=>`<button class="op ${s.done?o===x[1]?"r":s.a[i]===o?"no":"":""}" data-k="${k}" data-i="${i}" data-o="${esc(o)}" aria-pressed="${s.a[i]===o}" ${s.done?"disabled":""}>${esc(o)}${s.done&&o===x[1]?"　✓":""}</button>`).join("")}</fieldset>`).join("")+(s.done?`<p class="msg"><b style="font-size:24px">${pct(q,s.a)}%</b>　${pct(q,s.a)>=80?"很好，這篇你看懂了。":"再看一次內容，明天會更熟。"}${rec!==pct(q,s.a)&&rec!=null?`<br>進步表保留第一次的 ${rec}%。`:""}</p><button class="alt" data-redo="${k}" style="margin-top:10px">重做</button>`:`<button class="go" data-chk="${k}" ${Object.keys(s.a).length<q.length?"disabled":""}>對答案</button>${rec!=null?`<span class="dim">　已記錄 ${rec}%</span>`:""}`)}
 /* once a week: full week and 80% known -> more words; two days or fewer -> fewer; a week without study changes nothing */
 function weekly(){const c=val("cfg"),t=today(),m=monday(t);if(!c?.auto||c.ev===m)return;let n=nOf(t),days=0,k=0,tot=0;const was=n;if(c.ev)for(let i=0;i<5;i++){const s=st(plus(m,i-7));if(s.wd){days++;k+=s.kn;tot+=s.n}}
  const S=[3,5,8,10],i=Math.max(0,S.indexOf(n));if(days>=5&&k/tot>=.8)n=S[Math.min(3,i+1)];else if(days>0&&days<=2)n=S[Math.max(0,i-1)];put("cfg",{...c,ev:m,n,ns:n===was?steps():{...steps(),[t]:n}})}
-function listenHtml(d){const s=scene(d);let h=`<h2 style="margin-top:22px" id="lis">情境聽力</h2>`;
- if(s){const st=A[qk(d,"l")],dn=st?.done,r=rate||defRate();h+=`<p class="dim">${esc(s.t)}${s.lv?"・"+esc(s.lv):""}・先聽兩遍再作答，對完答案才看得到文字稿</p><div class="deck"><div class="row"><button class="yel" data-play="1">播放對話</button><button class="alt" data-stop="1">停止</button></div><div class="row" style="margin-top:12px" role="group" aria-label="聲音">${Object.entries(AN).map(([k,v])=>[k,k==="mix"?"混合":v]).map(([k,v])=>`<button class="chip" data-src="${k}" aria-pressed="${k===acc}">${v}</button>`).join("")}</div><div class="row" style="margin-top:10px" role="group" aria-label="語速">${[.7,.8,.9,1,1.15].map(x=>`<button class="chip" data-r="${x}" aria-pressed="${x===r}">${x}×</button>`).join("")}</div><button class="alt" data-snd="1" style="margin-top:12px">沒聲音？按這裡檢查</button>${IOS?` <button class="alt" data-rd="l" style="margin-top:12px">iPhone 朗讀螢幕</button>`:""}</div>${quiz(s.q,"l",d)}`;
-  if(A[qk(d,"l")].done)h+=`<h3 style="margin-top:24px">文字稿：點一句，跟著唸</h3>${s.l.map((l,i)=>`<button class="ln" data-l="${i}"><b>${esc(l[0])}</b>　${esc(l[1])}<small>${esc(l[2])}</small></button>`).join("")}<h3 style="margin-top:20px">記住這些說法</h3>${s.n.map(n=>`<p style="margin-top:6px"><b>${esc(n[0])}</b>　${esc(n[1])}</p>`).join("")}`}
- h+=`<label class="lab" for="pick" style="margin-top:22px">換一段情境</label><div class="row"><select id="pick"><option value="">當天的對話</option>${SC.map(x=>`<option value="${x.id}" ${log(d).s===x.id?"selected":""}>${x.lv}　${x.t}</option>`).join("")}</select></div>`;return h}
-const lenOf=d=>(we(d)?["160-200","300-350","450-550"]:["60-80","120-150","180-220"])[["A2","B1","B2"].indexOf(lvl(d))];
-const DIF={A1:"入門","A1-A2":"初級",A2:"初級",B1:"中級",B2:"中高級"},wc=c=>c.p.reduce((n,p)=>n+p[0].split(/\s+/).length,0);
-function rLoad(){const d=cur,c=text(d),s=st(d),sc=scene(d),lv=sc?.lv||(d<"2027-03-01"?"A1-A2":lvl(d)),end=we(d),n=wordsOf(d).length||(end?0:nOf(d)),sec=sc?Math.round(sc.l.reduce((x,l)=>x+l[1].split(/\s+/).length,0)/(130*(rate||defRate()))*60/5)*5:0;
- const C=[["words","單字",n?n+" 個":"無",s.wd?"已完成 ✓":end?"本週複習":s.k?`已看 ${s.k} 個`:c.rv?"複習":"新單字"],["article","閱讀",end?"長篇":"短篇",s.r?"已完成 ✓":"約 "+(c?wc(c):lenOf(d).replace("-","–"))+" 字"],["listen","聽力",DIF[lv]||lv,s.h?"已完成 ✓":lv+(sc?`・約 ${sec<60?sec+" 秒":Math.round(sec/6)/10+" 分"}`:"")]].find(x=>x[0]===view);if(C)$("card").innerHTML=`${C[1]}<b>${C[2]}</b>${C[3]}`}
-function rDay(){rLoad();const d=cur,c=text(d),l=log(d),W=wordsOf(d),end=we(d);$("dt").textContent=label(d);$("ds").textContent=`第 ${diff(START,d)+1} 天・目前程度目標 ${lvl(d)}`;$("prev").disabled=d<=START;$("next").disabled=d>=END;
+const lenOf=d=>G[stage().g][we(d)?2:1],wc=c=>c.p.reduce((n,p)=>n+p[0].split(/\s+/).length,0);
+function rLoad(){const d=cur,c=text(d),s=st(d),end=we(d),n=wordsOf(d).length;
+ const C=view==="words"?["單字",n?n+" 個":"無",s.wd?"已完成 ✓":end?"不熟的排前面":s.k?`已看 ${s.k} 個`:c.rv?"複習":"新單字"]:["閱讀",end?"長篇":"短篇",s.r?"已完成 ✓":"約 "+wc(c)+" 字"];$("card").innerHTML=`${C[0]}<b>${C[1]}</b>${C[2]}`}
+function rDay(){rLoad();const d=cur,c=text(d),l=log(d),W=wordsOf(d),end=we(d);$("dt").textContent=label(d);$("ds").textContent=`第 ${diff(START,d)+1} 天・難度第 ${(c.g??0)+1} 級`;$("prev").disabled=d<=START;$("next").disabled=d>=END;
  const rv=c.rv?`<p class="msg" style="clear:right">這天還沒有新內容，先複習 ${+c.from.slice(5,7)}/${+c.from.slice(8)} 的。<br><button class="go" data-imp="1" style="margin-top:10px">加入新內容</button></p>`:"",nextB=(v,t)=>`<a class="go nx" href="#${v}">${t} →</a>`,s=st(d);
  $("b-words").innerHTML=`<h3 style="margin-top:22px">${end?"複習這週的單字":`${d===real()?"今天":"這天"}的 ${W.length||nOf(d)} 個單字`}</h3>`+rv+(W.length?wordHtml(d):`<p class="dim">這週還沒有單字可以複習。</p>`)+(c?nextB("article","接著讀文章"):"");
- for(const [k,t,x] of [["words","單字",s.wd],["article","閱讀",s.r],["listen","聽力",s.h]])$("n-"+k).textContent=t+(x?" ✓":"");
+ for(const [k,t,x] of [["words","單字",s.wd],["article","閱讀",s.r]])$("n-"+k).textContent=t+(x?" ✓":"");
  let h="";
- if(c)h+=`<article class="art"><h2 style="margin-top:22px">${esc(c.t[0])}</h2><p class="dim">${esc(c.t[1])}・約 ${wc(c)} 字</p><div class="row" style="margin-top:12px"><button class="go" data-read="1">朗讀</button><button class="alt" data-stop="1">停止</button><button class="alt" data-zh="1" aria-pressed="${zh}">${zh?"隱藏中文":"看中文"}</button>${IOS?`<button class="alt" data-rd="a">朗讀螢幕</button>`:""}</div>${c.p.map(p=>`<p class="en">${mark(p[0],W)}</p>${zh?`<p class="zh">${esc(p[1])}</p>`:""}`).join("")}</article>${c.q?`<h3 style="margin-top:28px">小測驗</h3>`+quiz(c.q,"a",d):`<h3 style="margin-top:28px">這篇讀懂多少？</h3><div class="rate">${[20,40,60,80,100].map(x=>`<button data-u="${x}" aria-pressed="${+l.u===x}">${x}%</button>`).join("")}</div>`}<div>${nextB("listen","接著練聽力")}</div>`;
- $("b-article").innerHTML=h+(rv?`<div style="margin-top:20px">${rv}</div>`:"");if(document.activeElement?.id!=="sbst")$("b-listen").innerHTML=listenHtml(d)+sbs(d)}
-function rTable(){const ds=daysIn(mon).filter(inR),t=real(),a=avg(ds),b=avg(ds,"lp"),f=ds.filter(d=>st(d).f).length;$("mt").textContent=mon.slice(0,4)+" 年 "+(+mon.slice(5))+" 月";$("ms").textContent=`完成 ${f}／${ds.length} 天${a!=null?"，閱讀 "+a+"%":""}${b!=null?"，聽力 "+b+"%":""}`;const ws=[...new Set(ds.map(monday))].filter(m=>wkEnd(m).slice(0,7)===mon),wd=ws.filter(m=>wk(m).done),wu=ws.map(m=>wk(m).u).filter(Boolean);$("msb").textContent=`SBS 真人澳洲腔：完成 ${wd.length}／${ws.length} 週${wu.length?"，自評聽懂 "+Math.round(wu.reduce((x,y)=>x+y,0)/wu.length)+"%":""}`;$("mp").disabled=mon===months[0];$("mn").disabled=mon===months.at(-1);
- $("rows").innerHTML=ds.map(d=>{const s=st(d),u=log(d).u,lp=log(d).lp;return `<button class="tr ${d===t?"now":""}" data-d="${d}"><span>${+d.slice(5,7)}/${+d.slice(8)}（${WK[D(d).getDay()]}）</span><span>${we(d)?(s.k?`複習 ${s.kn}/${s.n}`:"複習"):s.k?`<span class="ok">${s.kn}/${s.n}</span>`:"—"}</span><span class="${s.r?"ok":""}">${we(d)?"長篇":"短篇"}${s.r?" "+u+"%":""}</span><span class="${s.h?"ok":""}">${s.h?lp+"%":"—"}</span></button>`}).join("")}
-function rPop(){const d=today(),W=wordsOf(d),e=we(d);$("pt").textContent=e?"複習這週的單字":`今天該知道的 ${W.length||nOf(d)} 個單字`;$("ps").textContent=label(d)+"・閱讀"+(e?"長篇":"短篇")+"・聽力"+DIF[scene(d)?.lv||(d<"2027-03-01"?"A1-A2":lvl(d))];$("pw").innerHTML=wordHtml(d)}
+ if(c)h+=`<article class="art"><h2 style="margin-top:22px">${esc(c.t[0])}</h2><p class="dim">${esc(c.t[1])}・約 ${wc(c)} 字</p><div class="row" style="margin-top:12px"><button class="alt" data-zh="1" aria-pressed="${zh}">${zh?"隱藏中文":"看中文"}</button></div>${c.p.map(p=>`<p class="en">${mark(p[0],W)}</p>${zh?`<p class="zh">${esc(p[1])}</p>`:""}`).join("")}</article>${c.q?`<h3 style="margin-top:28px">小測驗</h3>`+quiz(c.q,"a",d):`<h3 style="margin-top:28px">這篇讀懂多少？</h3><div class="rate">${[20,40,60,80,100].map(x=>`<button data-u="${x}" aria-pressed="${+l.u===x}">${x}%</button>`).join("")}</div>`}`;
+ $("b-article").innerHTML=h+(rv?`<div style="margin-top:20px">${rv}</div>`:"");}
+function rTable(){const ds=daysIn(mon).filter(inR),t=real(),a=avg(ds),f=ds.filter(d=>st(d).f).length;$("mt").textContent=mon.slice(0,4)+" 年 "+(+mon.slice(5))+" 月";$("ms").textContent=`完成 ${f}／${ds.length} 天${a!=null?"，閱讀理解 "+a+"%":""}`;$("mp").disabled=mon===months[0];$("mn").disabled=mon===months.at(-1);
+ $("rows").innerHTML=ds.map(d=>{const s=st(d),u=log(d).u;return `<button class="tr ${d===t?"now":""}" data-d="${d}"><span>${+d.slice(5,7)}/${+d.slice(8)}（${WK[D(d).getDay()]}）</span><span>${we(d)?(s.k?`複習 ${s.kn}/${s.n}`:"複習"):s.k?`<span class="ok">${s.kn}/${s.n}</span>`:"—"}</span><span class="${s.r?"ok":""}">${we(d)?"長篇":"短篇"}${s.r?" ✓":""}</span><span class="${s.r?"ok":""}">${s.r?u+"%":"—"}</span></button>`}).join("")}
+function rPop(){const d=today(),W=wordsOf(d),e=we(d);$("pt").textContent=e?"複習這週的單字":`今天該知道的 ${W.length||nOf(d)} 個單字`;$("ps").textContent=label(d)+"・閱讀"+(e?"長篇":"短篇");$("pw").innerHTML=wordHtml(d)}
 function render(){rTop();rDay();rTable();if($("pop").open)rPop()}
 
-/* reading aloud: only the device's Australian and American voices */
-let run=0,vs=[],acc="au",last=null,keep=[];try{const s=localStorage.getItem("daily-en-accent");if(["au","us","mix"].includes(s))acc=s}catch{}
-/* how to speak: 1 chosen voice, 2 the system default voice for the accent, 3 as media playback with a clip running (some iPhones in silent mode) */
-let mode=1;try{mode=+localStorage.getItem("daily-en-mode")||1}catch{}
-const wav=f=>"data:audio/wav;base64,"+btoa("RIFF"+String.fromCharCode(36+8e3&255,36+8e3>>8,0,0)+"WAVEfmt "+String.fromCharCode(16,0,0,0,1,0,1,0,64,31,0,0,64,31,0,0,1,0,8,0)+"data"+String.fromCharCode(8e3&255,8e3>>8,0,0)+Array.from({length:8e3},(_,i)=>String.fromCharCode(f?128+Math.round(90*Math.sin(i*f*2*Math.PI/8e3)*Math.min(1,i/400,(8e3-i)/400)):128)).join(""));
-const hush=new Audio(wav(0)),beep=new Audio(wav(520));hush.loop=true;
-const loud=y=>{try{if(y&&mode===3){if(navigator.audioSession)navigator.audioSession.type="playback";hush.play().catch(()=>{})}else{hush.pause();if(navigator.audioSession&&mode!==3)navigator.audioSession.type="auto"}}catch{}};
-const syn=window.speechSynthesis,dev=!!(syn&&window.SpeechSynthesisUtterance),gv=()=>{try{vs=syn?.getVoices()||[]}catch{}};gv();try{syn?.addEventListener("voiceschanged",gv)}catch{}
-const AN={au:"澳洲腔",us:"美國腔",mix:"澳洲腔＋美國腔"},JUNK=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|kathy|organ|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i;
-const good=v=>(/premium|natural|enhanced|優質|增強/i.test(v.name+v.voiceURI)?0:/google|samantha|karen|siri/i.test(v.name)?1:2);
-const of=k=>vs.filter(v=>(k==="au"?/^en[-_]au/i:/^en[-_]us/i).test(v.lang)&&!JUNK.test(v.name)).sort((a,b)=>good(a)-good(b));
-function bar(t,playing){$("bar").hidden=!t;$("bt").textContent=t||"";$("bst").textContent=playing?"停止":"關閉";$("bsw").hidden=!dev;$("bck").hidden=!!playing||$("snd").open}
-const marks=i=>document.querySelectorAll(".ln").forEach(b=>b.classList.toggle("on",i>=0&&+b.dataset.l===i));
-const quiet=()=>{try{if(syn&&(syn.speaking||syn.pending)){syn.cancel();return true}}catch{}return false};
-function stop(){run++;quiet();marks(-1);loud(false);bar("")}
-function say(ls,sp=[],rt=defRate(),off0=0){run++;const me=run,M=mode;last=[ls,sp,rt,off0];marks(-1);const nm=[...new Set(sp)],two=i=>nm.indexOf(sp[i])%2===1,done=t=>{if(me!==run)return;marks(-1);loud(false);bar(t)};
- if(!dev)return done("這個瀏覽器不能朗讀。請改用 Safari 或 Chrome 打開。");
- gv();const V={au:of("au"),us:of("us")},known=vs.length>0;if(known&&!V.au.length&&!V.us.length)return done("這台裝置沒有澳洲腔或美國腔。請到系統的語音設定下載英文（澳洲）或英文（美國）。");
- const want=i=>acc==="mix"?(two(i)?"us":"au"):acc,use=k=>known&&!V[k].length?(k==="au"?"us":"au"):k,used=[...new Set(ls.map((_,i)=>use(want(i))))],miss=[...new Set(ls.map((_,i)=>want(i)))].find(k=>use(k)!==k);
- const name=used.length>1?AN.mix:AN[used[0]],tip=miss?`這台裝置沒有${AN[miss]}，先用${name}。`:"";let ok=false;loud(true);bar("準備聲音中…",true);
- const speak=()=>{if(me!==run)return;keep=ls.map((t,i)=>{const u=new SpeechSynthesisUtterance(t),k=use(want(i)),p=V[k],sec=sp.length&&two(i)&&used.length===1,v=sec&&p[1]||p[0];u.lang=k==="au"?"en-AU":"en-US";if(v&&M!==2)u.voice=v;if(sec&&(!p[1]||M===2))u.pitch=.75;u.rate=rt;u.onstart=()=>{ok=true;if(me===run){bar(`播放中（${name}）。${tip}`,true);marks(i+off0)}};u.onerror=e=>{if(!/interrupt|cancel/.test(e.error))done("播不出聲音。請關掉靜音模式，再按一次。")};if(i===ls.length-1)u.onend=()=>done(`播完了（${name}）。沒聽到的話，請關掉靜音模式、把音量調大。`);return u});keep.forEach(u=>syn.speak(u));try{syn.resume()}catch{}};
- /* iOS drops speech queued right after cancel(), so only cancel when needed and pause first */
- quiet()?setTimeout(speak,150):speak();setTimeout(()=>{if(!ok&&me===run){quiet();done("播不出聲音。請關掉靜音模式，再按一次；或改用 Safari、Chrome。")}},4500)}
-function source(v){acc=v;try{localStorage.setItem("daily-en-accent",v)}catch{}$("eng").value=v;document.querySelectorAll("[data-src]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.src===v))}
-$("bck").onclick=()=>openSnd();
-const smsg=s=>{$("smsg").textContent=s;$("smsg").hidden=!s};
-function openSnd(){stop();if($("pop").open)$("pop").close();smsg("");$("snd").append($("bar"));$("snd").showModal()}
-$("snd").addEventListener("close",()=>{stop();document.body.append($("bar"))});$("sclose").onclick=()=>$("snd").close();
-$("sbeep").onclick=()=>{stop();beep.currentTime=0;beep.play().then(()=>smsg("剛剛播了一聲「嗶」。沒聽到的話，是裝置靜音、音量太小，或聲音接到藍牙耳機了。"),()=>smsg("瀏覽器擋住了聲音，請再按一次。"))};
-$("snd").onclick=e=>{const b=e.target.closest("[data-m],[data-ok]");if(!b)return;if(b.dataset.m){const was=mode;mode=+b.dataset.m;say(["Hi! How are you going today?"]);const n=vs.filter(v=>/^en/i.test(v.lang)),u=of("au").length;smsg(`正在試方法 ${mode}。這台裝置有 ${n.length} 個英文聲音，其中澳洲腔 ${u} 個。`);mode=was;return}
- mode=+b.dataset.ok;try{localStorage.setItem("daily-en-mode",mode)}catch{}stop();smsg(`記住了，之後都用方法 ${mode}。`)};
-$("bsw").onclick=()=>{const l=last;stop();source(acc==="au"?"us":"au");if(l)say(...l)};$("bst").onclick=stop;$("eng").onchange=e=>{stop();source(e.target.value)};$("vt").onclick=()=>say(["Hi! How are you going today?","Not bad, thanks. See you tomorrow."],["A","B"]);$("eng").value=acc;
-
 /* new content: copy a prompt, paste Claude's reply */
-const LV3={A2:"A2",B1:"B1",B2:"B2"},firstGap=()=>{let d=today();while(d<END&&own(d))d=plus(d,1);return d};
+const firstGap=()=>{let d=today();while(d<END&&own(d))d=plus(d,1);return d};
 const gapDays=()=>{const s=$("ifrom").value,n=+$("icount").value,o=[];for(let d=s;o.length<n&&d<=END;d=plus(d,1))if(inR(d)&&!own(d))o.push(d);return o};
-function prompt_(days){const used=new Set(),titles=[],tt=SC.map(s=>s.t);for(const k of Object.keys(BUILT)){wordsOf(k).forEach(w=>used.add(w[0]));titles.push(BUILT[k].t[0])}for(const k in I){if(k.startsWith("c:")){(I[k].v.w||[]).forEach(w=>used.add(w[0]));titles.push(I[k].v.t[0])}if(k.startsWith("h:"))tt.push(I[k].v.t)}
- const T={life:"daily life in Australia",work:"working life in Australia (cafes, farms, warehouses, hotels, talking with managers)",culture:"Australian culture, places, nature, food or customs, well-established facts only"};
- const L=d=>d<"2027-03-01"?"A1-A2":lvl(d),lines=days.map(d=>`- ${d}: level ${L(d)}; ${we(d)?`LONG article, ${lenOf(d)} words, no new words ("w":[]), reuse this week's words`:`${nOf(d)} new words; SHORT article, ${lenOf(d)} words, using at least 5 of the new words`}; topic: ${T[topicOf(d)]}`).join("\n");
- return `Please prepare daily English lessons for a Taiwanese adult learner who will go on a working holiday in Australia in July 2029. Write ${days.length} lessons, one for each day below. Keep strictly to the level given.
+function prompt_(days){const g=stage().g,L=G[g],used=new Set(),titles=[];for(const k of Object.keys(BUILT)){wordsOf(k).forEach(w=>used.add(w[0]));titles.push(BUILT[k].t[0])}for(const k in I)if(k.startsWith("c:")){(I[k].v.w||[]).forEach(w=>used.add(w[0]));titles.push(I[k].v.t[0])}
+ const T={life:"daily life in Australia",work:"working life in Australia (cafes, farms, warehouses, hotels, managers, co-workers)",culture:"Australian culture, places, nature, food or customs, well-established facts only"};
+ const lines=days.map(d=>`- ${d}: ${we(d)?`LONG text, ${L[2]} words, no new words ("w":[]), reuse this week's words`:`${nOf(d)} new words; SHORT text, ${L[1]} words, using at least 5 of the new words`}; topic: ${T[TOPIC(d)]}`).join("\n");
+ return `Please prepare daily English reading lessons for a Taiwanese adult learner. Goal: by June 2029, understand 80% of the English that adults in Australia read every day. Write ${days.length} lessons, one for each day below.
+
+Difficulty: level ${g+1} of 8 (${L[0].replace(/[^\x20-\x7e–]/g,"").trim()}).
+- Vocabulary: ${L[3]}. New words come from the upper part of this range.
+- Kind of text: ${L[4]}.
+- Keep strictly to this level: not easier, not harder. Use Australian spelling and everyday Australian usage.
 
 ${lines}
 
-Every lesson also has one spoken dialogue for listening ("s"): speakers A and B, 8-12 short lines of natural Australian English at the same level, with 1-3 common Australian expressions, about work, housing, transport, shops, phone calls or friends.
-
-Rules: people are fictional. Do not state visa rules, wages, prices of real things or laws. All Chinese is Traditional Chinese as used in Taiwan. Each question lists the correct answer first, then two wrong answers; the three answers must differ and be short.
+Rules: people and businesses are fictional. Do not state visa rules, real wages, real prices or laws. All Chinese is Traditional Chinese as used in Taiwan. Each question lists the correct answer first, then two wrong but believable answers; the three answers must differ and be short.
 New words must not repeat: ${[...used].slice(-900).join(", ")}.
 Avoid these titles: ${titles.slice(-50).join("; ")}.
-Avoid these dialogue situations: ${tt.slice(-50).join("、")}.
 
 Reply with ONE code block and nothing else: a JSON array with one object per day, in date order, exactly in this shape:
-[{"d":"${days[0]}","w":[["word","中文意思","Short example sentence.","例句中文"]],"t":["English title","中文標題"],"p":[["English paragraph","中文翻譯"]],"q":[["中文問題","正確答案","錯誤答案","錯誤答案"]],"s":{"t":"對話中文標題","l":[["A","English line","中文翻譯"]],"n":[["expression","中文解釋"]],"q":[["中文問題","正確答案","錯誤答案","錯誤答案"]]}}]
-"q" has 3 questions about the article. "s.q" has 5 questions about the dialogue. "s.n" has 3 items.`}
+[{"d":"${days[0]}","w":[["word","中文意思","Short example sentence.","例句中文"]],"t":["English title","中文標題"],"p":[["English paragraph","中文翻譯"]],"q":[["中文問題","正確答案","錯誤答案","錯誤答案"]]}]
+"q" has exactly 5 questions answerable only from the text: main idea, two details, meaning of a phrase in context, and one inference.`}
 /* read each complete day on its own, so a reply that was cut short still gives the days before the cut */
 function lessons(t){const o=[],st=[];let q=false,e=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(e)e=false;else if(c==="\\")e=true;else if(c==='"')q=false;continue}if(c==='"')q=st.length>0;else if(c==="{")st.push(i);else if(c==="}"&&st.length){const s=t.slice(st.pop(),i+1);if(/^\{\s*"d"\s*:/.test(s))try{o.push(JSON.parse(s))}catch{}}}return o}
 const ok=(a,n,m)=>Array.isArray(a)&&a.length>=m&&a.every(x=>Array.isArray(x)&&x.length>=n&&x.slice(0,n).every(y=>typeof y==="string"&&y.trim())),okq=(a,m)=>ok(a,4,m)&&a.every(x=>new Set(x.slice(1,4)).size===3);
-function addLessons(t){const good=[],bad=[];for(const o of lessons(t)){const d=o.d;if(typeof d!=="string"||!/^\d{4}-\d\d-\d\d$/.test(d)||!inR(d))continue;if(!ok([o.t],2,1)||!ok(o.p,2,1)||!okq(o.q,3)||(!we(d)&&!ok(o.w,4,3))){bad.push(d);continue}
-  put("c:"+d,{w:we(d)?[]:o.w.slice(0,10).map(w=>w.slice(0,4)),t:o.t.slice(0,2),p:o.p.map(p=>p.slice(0,2)),q:o.q.slice(0,3).map(x=>x.slice(0,4))});delete A["a"+d];const s=o.s;
-  if(s&&typeof s.t==="string"&&ok(s.l,3,4)&&ok(s.n,2,1)&&okq(s.q,3))put("h:"+d,{id:"g"+d,lv:d<"2027-03-01"?"A1-A2":lvl(d),t:s.t.slice(0,40),l:s.l.map(x=>x.slice(0,3)),n:s.n.map(x=>x.slice(0,2)),q:s.q.slice(0,5).map(x=>x.slice(0,4))});good.push(d)}return {good,bad}}
+function addLessons(t){const good=[],bad=[],g=stage().g;for(const o of lessons(t)){const d=o.d;if(typeof d!=="string"||!/^\d{4}-\d\d-\d\d$/.test(d)||!inR(d))continue;if(!ok([o.t],2,1)||!ok(o.p,2,1)||!okq(o.q,3)||(!we(d)&&!ok(o.w,4,3))){bad.push(d);continue}
+  put("c:"+d,{w:we(d)?[]:o.w.slice(0,10).map(w=>w.slice(0,4)),t:o.t.slice(0,2),p:o.p.map(p=>p.slice(0,2)),q:o.q.slice(0,5).map(x=>x.slice(0,4)),g});delete A["a"+d];good.push(d)}return {good,bad}}
 const md=d=>+d.slice(5,7)+"/"+ +d.slice(8),imsg=s=>{$("imsg").textContent=s;$("imsg").hidden=!s};
-function openImp(d){stop();$("ifrom").value=d&&!own(d)?d:firstGap();imsg("");$("imp").showModal()}
+function openImp(d){$("ifrom").value=d&&!own(d)?d:firstGap();imsg("");$("imp").showModal()}
 $("icopy").onclick=async()=>{const days=gapDays();if(!days.length)return imsg("這段日期都已經有內容了，請選後面的日期。");const t=prompt_(days);try{await navigator.clipboard.writeText(t);imsg(`已複製 ${md(days[0])}–${md(days.at(-1))} 共 ${days.length} 天的出題文字。接著打開 Claude，貼上並送出。`)}catch{$("ipaste").value=t;$("ipaste").select();imsg("瀏覽器不讓網頁複製。出題文字已放在下面的框，請全選後手動複製。")}};
 $("iadd").onclick=()=>{const r=addLessons($("ipaste").value);if(!r.good.length)return imsg("沒有讀到可以用的內容。請把 Claude 的回覆整段複製再貼上。");$("ipaste").value="";const n=firstGap();$("ifrom").value=n;render();imsg(`加好了 ${r.good.length} 天：${r.good.map(md).join("、")}。${r.bad.length?`這幾天格式不完整，沒有加入：${r.bad.map(md).join("、")}。`:""}`)};
 $("iclose").onclick=()=>$("imp").close();$("openi").onclick=()=>openImp();
@@ -648,24 +423,16 @@ $("bout").onclick=async()=>{const name="english-progress-"+real()+".json",f=new 
 $("bin").onclick=()=>$("bfile").click();
 $("bfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=="object"||Array.isArray(o))throw 0;let n=0;for(const k in o)if(/^(cfg|[dchk]:\d{4}-\d\d-\d\d)$/.test(k)&&o[k]&&typeof o[k].v==="object"&&o[k].v&&Number.isFinite(o[k].t)){n++;if(!I[k]||o[k].t>I[k].t)I[k]={v:o[k].v,t:o[k].t}}if(!n)throw 0;local();render();$("time").value=at();setNw();bmsg("還原好了。同一天的紀錄會保留較新的那份。")}catch{bmsg("這個檔案讀不出來，請選從這個網頁下載的備份檔。")}};
 
-/* a clean screen of English text for the iPhone's own Speak Screen, which can use an Australian voice in any app */
-let rdOK=false;try{rdOK=localStorage.getItem("daily-en-reader")==="1"}catch{}
-function reader(k,d){stop();const L=k==="l"?scene(d).l.map(l=>l[1]):k==="a"?[text(d).t[0]+".",...text(d).p.map(p=>p[0])]:wordsOf(d).map(w=>w[0]+". "+w[2]);$("rt").innerHTML=L.map(t=>`<p>${esc(t)}</p>`).join("");$("rt").classList.toggle("blur",k==="l");$("rb").hidden=k!=="l";$("rb").textContent="看文字";$("rhow").open=!rdOK;$("rd").showModal();$("rd").scrollTop=0}
-$("rb").onclick=()=>{const b=$("rt").classList.toggle("blur");$("rb").textContent=b?"看文字":"遮住文字"};$("rx").onclick=()=>$("rd").close();$("rok").onclick=()=>{rdOK=true;try{localStorage.setItem("daily-en-reader","1")}catch{}$("rhow").open=false};
-const go=d=>{stop();cur=d;mon=d.slice(0,7);render()};
-function route(){const h=location.hash.slice(1),v=VW.includes(h)?h:"progress";if(v!==view)stop();view=v;const p=v==="progress";$("top-progress").hidden=$("table").hidden=$("set").hidden=!p;$("day").hidden=p;for(const k of VW.slice(1))$("b-"+k).hidden=k!==v;document.querySelectorAll("nav a").forEach(x=>x.getAttribute("href")==="#"+v?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));render();scrollTo(0,0)}
+const go=d=>{cur=d;mon=d.slice(0,7);render()};
+function route(){const h=location.hash.slice(1),v=VW.includes(h)?h:"progress";view=v;const p=v==="progress";$("top-progress").hidden=$("lvp").hidden=$("table").hidden=$("set").hidden=!p;$("day").hidden=p;for(const k of VW.slice(1))$("b-"+k).hidden=k!==v;document.querySelectorAll("nav a").forEach(x=>x.getAttribute("href")==="#"+v?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));render();scrollTo(0,0)}
 const open=v=>{if(location.hash==="#"+v)route();else location.hash=v};addEventListener("hashchange",route);
-function click(d,e){const b=e.target.closest("button");if(!b)return;const x=b.dataset;if(x.say)say([x.say]);else if(x.read)say(text(d).p.map(p=>p[0]));else if(x.stop)stop();else if(x.imp)openImp(d);else if(x.snd)openSnd();else if(x.rd)reader(x.rd,d);else if(x.su||x.sd){const n={...wk(d)};if(x.su){if(n.u===+x.su)delete n.u;else n.u=+x.su}else n.done=n.done?0:1;put("k:"+monday(d),n);render();document.querySelector(x.su?`[data-su="${x.su}"]`:"[data-sd]")?.focus({preventScroll:true})}
- else if(x.play){const s=scene(d);say(s.l.map(l=>l[1]),s.l.map(l=>l[0]),rate||defRate())}else if(x.l){const s=scene(d),l=s.l[+x.l],i=+x.l;say([l[1]],[l[0]],rate||defRate(),i)}
- else if(x.r){rate=+x.r;document.querySelectorAll(".chip[data-r]").forEach(c=>c.setAttribute("aria-pressed",c===b));rLoad()}
- else if(x.src){stop();source(x.src)}
- else if(x.o){const s=A[qk(d,x.k)];s.a[x.i]=x.o;document.querySelectorAll(`[data-k="${x.k}"][data-i="${x.i}"]`).forEach(o=>o.setAttribute("aria-pressed",o===b));const n=(x.k==="a"?text(d):scene(d)).q.length,c=document.querySelector(`[data-chk="${x.k}"]`);if(c)c.disabled=Object.keys(s.a).length<n}
- else if(x.chk){const k=x.chk,s=A[qk(d,k)],p=pct((k==="a"?text(d):scene(d)).q,s.a),f=k==="a"?"u":"lp";s.done=true;stop();if(log(d)[f]==null)put("d:"+d,{...log(d),[f]:p});render();document.querySelector(`[data-redo="${k}"]`)?.previousElementSibling.scrollIntoView({block:"center"})}
+function click(d,e){const b=e.target.closest("button");if(!b)return;const x=b.dataset;if(x.imp)openImp(d);
+ else if(x.o){const s=A[qk(d,x.k)];s.a[x.i]=x.o;document.querySelectorAll(`[data-k="${x.k}"][data-i="${x.i}"]`).forEach(o=>o.setAttribute("aria-pressed",o===b));const n=text(d).q.length,c=document.querySelector(`[data-chk="${x.k}"]`);if(c)c.disabled=Object.keys(s.a).length<n}
+ else if(x.chk){const k=x.chk,s=A[qk(d,k)],p=pct(text(d).q,s.a);s.done=true;if(log(d).u==null)put("d:"+d,{...log(d),u:p});render();document.querySelector(`[data-redo="${k}"]`)?.previousElementSibling.scrollIntoView({block:"center"})}
  else if(x.redo){A[qk(d,x.redo)]={a:{},done:false};render()}else if(x.zh){zh=!zh;rDay()}
  else if(x.w){const l=log(d),w=wordsOf(d)[+x.w][0],n={...(l.w||{})};if(n[w]===+x.v)delete n[w];else n[w]=+x.v;put("d:"+d,{...l,w:n});const box=b.closest("#pw")?"#pw":"#body";render();document.querySelector(`${box} [data-w="${x.w}"][data-v="${x.v}"]`)?.focus()}
  else if(x.u){const l={...log(d)};if(+l.u===+x.u)delete l.u;else l.u=+x.u;put("d:"+d,l);render();document.querySelector(`[data-u="${x.u}"]`)?.focus({preventScroll:true})}}
-$("body").onclick=e=>click(cur,e);$("body").addEventListener("input",e=>{if(e.target.id==="sbst")put("k:"+monday(cur),{...wk(cur),t:e.target.value})});$("pw").onclick=e=>click(today(),e);
-$("body").onchange=e=>{if(e.target.id==="pick"){stop();const l={...log(cur)};if(e.target.value)l.s=e.target.value;else delete l.s;put("d:"+cur,l);render()}};
+$("body").onclick=e=>click(cur,e);$("pw").onclick=e=>click(today(),e);
 $("prev").onclick=()=>go(plus(cur,-1));$("next").onclick=()=>go(plus(cur,1));$("now").onclick=()=>go(today());
 $("grid").onclick=e=>{const b=e.target.closest("[data-m]");if(b){mon=b.dataset.m;rTable();$("table").scrollIntoView()}};$("rows").onclick=e=>{const b=e.target.closest("[data-d]");if(b){go(b.dataset.d);open("words")}};
 const mv=n=>{mon=months[months.indexOf(mon)+n];rTable()};$("mp").onclick=()=>mv(-1);$("mn").onclick=()=>mv(1);
@@ -673,11 +440,11 @@ const mv=n=>{mon=months[months.indexOf(mon)+n];rTable()};$("mp").onclick=()=>mv(
 /* nightly pop-up */
 const at=()=>val("cfg")?.time||"18:30",hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 let shown="";try{shown=localStorage.getItem("daily-en-pop")||""}catch{}
-const show=()=>{rPop();$("pop").append($("bar"));if(!$("pop").open)$("pop").showModal()};
+const show=()=>{rPop();if(!$("pop").open)$("pop").showModal()};
 let lastDay=real();
 function tick(){const t=real();if(t!==lastDay){weekly();if(cur===lastDay)cur=today();lastDay=t;render()}if(t<START||t>END||hm()<at())return;
  if(shown!==t){shown=t;try{localStorage.setItem("daily-en-pop",t)}catch{}show()}}
-$("openw").onclick=show;$("pclose").onclick=()=>$("pop").close();$("pop").addEventListener("close",()=>{stop();document.body.append($("bar"))});$("pread").onclick=()=>{$("pop").close();go(today());open("article")};
+$("openw").onclick=show;$("pclose").onclick=()=>$("pop").close();$("pread").onclick=()=>{$("pop").close();go(today());open("article")};
 $("time").onchange=e=>{if(e.target.value){put("cfg",{...(val("cfg")||{}),time:e.target.value});shown="";tick()}};
 function setNw(){const c=val("cfg")||{};$("nw").options[0].textContent=`自動（目前 ${nOf(today())} 個）`;$("nw").value=c.auto?"auto":nOf(today())}
 $("nw").onchange=e=>{const t=today(),au=e.target.value==="auto",n=au?nOf(t):+e.target.value,s={};for(const [k,v] of Object.entries(steps()))if(k<t)s[k]=v;if(!s[START]&&t>START)s[START]=10;s[t]=n;put("cfg",{...(val("cfg")||{}),n,ns:s,auto:au?1:0,ev:monday(t)});render();setNw();$("nwm").textContent=au?"每週依你的完成狀況自動調整。":`已改成每個平日 ${n} 個，從今天開始。`;};
