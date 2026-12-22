@@ -389,7 +389,7 @@ const blobs={};let why="";
 async function clip(u){const me=run;if(blobs[u])return once(blobs[u]);try{return await once(u)}catch(e){if(me!==run)return;why="直接播放："+e;try{const r=await fetch(u);if(!r.ok)throw"下載 "+r.status;const b=new Blob([await r.arrayBuffer()],{type:"audio/mpeg"});blobs[u]=URL.createObjectURL(b)}catch(x){why+="；下載："+(typeof x==="string"?x:"被擋");throw 0}if(me!==run)return;try{return await once(blobs[u])}catch(x){why+="；備用播放："+x;throw 0}}}
 const AC=u=>({au:"澳洲腔",us:"美國腔",uk:"英國腔"})[u.split("#")[1]]||"";
 /* recordings made for this site: text -> audio/<id>.mp3 */
-const LOC={};
+const loc=()=>"";
 async function own_(ls,e){const me=++run;try{speechSynthesis.cancel()}catch{}lit(e);toast(ls.length>1?"朗讀中":"播放中","停止");try{for(const u of ls){await once(u);if(me!==run)return}if(me===run){lit();toast("")}}catch(x){if(me===run){lit();toast("播不出來（"+x+"）。請確認「進度表 → 聲音測試 → 嗶一聲」有沒有聲音。")}}}
 /* online pronunciation: the address is built from the text itself, so playback starts inside the tap, which iPhone requires */
 const YD=(t,k)=>`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(t)}&type=${k}`,GT=t=>`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(t)}`;
